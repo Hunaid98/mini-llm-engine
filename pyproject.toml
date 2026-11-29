@@ -1,0 +1,15 @@
+[project]
+name = "mini-llm-engine"
+version = "0.1.0"
+description = "A from-scratch LLM inference engine on MLX: KV cache, paged attention, continuous batching"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "mlx",                # Apple GPU array framework: what the engine is built with
+    "mlx-lm",             # reference implementation + speed baseline (not used inside the engine)
+    "transformers",       # tokenizer + chat template only
+    "huggingface_hub",    # downloading weights
+    "numpy",
+]
+
+[dependency-groups]
+server = ["fastapi", "uvicorn", "openai"]   # phase 8
